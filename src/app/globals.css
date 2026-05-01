@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #181818;
+  --border: #222222;
+  --border2: #2a2a2a;
+  --text: #f0f0f0;
+  --muted: #666;
+  --dim: #333;
+  --accent: #e8ff47;
+  --accent-dim: #c8db3a;
+  --danger: #ff4747;
+  --success: #47ff8f;
+  --warning: #ffa447;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 font-mono text-xs uppercase tracking-wider rounded-md cursor-pointer transition-all duration-150 border border-border2;
+  }
+  .btn-primary {
+    @apply bg-[var(--accent)] text-[#0a0a0a] border-[var(--accent)] font-medium hover:bg-[var(--accent-dim)];
+  }
+  .btn-danger {
+    @apply border-[var(--danger)] text-[var(--danger)];
+  }
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-[11px];
+  }
+
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-xl p-5 mb-4;
+  }
+
+  .field {
+    @apply flex flex-col gap-1;
+  }
+  .field label {
+    @apply text-[10px] text-[var(--muted)] uppercase tracking-wider;
+  }
+  
+  .input-base {
+    @apply bg-[var(--surface2)] border border-[var(--border2)] rounded-lg text-[var(--text)] font-mono text-sm px-3 py-2.5 w-full outline-none focus:border-[var(--accent)] transition-all;
+  }
+
+  .metric {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-lg p-4;
+  }
+  .metric-label {
+    @apply text-[10px] text-[var(--muted)] uppercase tracking-widest mb-2;
+  }
+  .metric-val {
+    @apply font-display text-3xl text-[var(--text)] leading-none;
+  }
+  .metric-val-accent {
+    @apply text-[var(--accent)];
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.font-display {
+  font-family: var(--font-display), cursive;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--border2)] rounded-full;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-fadein {
+  animation: fadein 0.2s ease forwards;
+}
