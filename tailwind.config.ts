@@ -25,5 +25,24 @@ const config: Config = {
     },
   },
   plugins: [],
+  module: {
+    rules: [
+      {
+        test: /.jpg$/,
+        use: [
+          {
+            loader: 'image-webpack-loader',
+            options: {
+              bypassOnDebug: true, // webpack@1.x
+              disable: true, // webpack@2.x and newer
+            },
+          },
+        ],
+      },
+    ],
+  },
+  images: {
+    formats: ["image/webp", "image/jpeg"],
+  },
 };
 export default config;
