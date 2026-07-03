@@ -22,6 +22,12 @@ const config: Config = {
         muted: "var(--muted)",
         dim: "var(--dim)",
       },
+      images: {
+        image1: {
+          width: '100%',
+          height: 'auto',
+        },
+      },
     },
   },
   plugins: [],
