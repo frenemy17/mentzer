@@ -14,7 +14,7 @@ type ExerciseStats = Exercise & {
 };
 
 export default function ExercisesPage() {
-  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [exercises, setExercises] = useState<Exercise[]>([]); // TODO: Add animated empty state component
   const [sets, setSets] = useState<WorkoutSet[]>([]);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('');
