@@ -1,4 +1,49 @@
-'use client';
+import { motion } from 'framer-motion';
+import { Trash2, Plus, Calendar } from 'lucide-react';
+
+const EmptyState = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className='bg-white p-8 rounded-lg shadow-md'
+    >
+      <h2 className='text-2xl font-bold mb-4'>No exercises logged yet!</h2>
+      <p className='text-lg mb-4'>Get started by logging your first exercise!</p>
+      <button className='bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded'>Log Workout</button>
+    </motion.div>
+  );
+};
+
+export default function ExercisesPage() {
+  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [sets, setSets] = useState<WorkoutSet[]>([]);
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  if (exercises.length === 0) {
+    return <EmptyState />;
+  }
+
+  // rest of the code
+import { Trash2, Plus, Calendar } from 'lucide-react';
+
+const EmptyState = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className='bg-white p-8 rounded-lg shadow-md'
+    >
+      <h2 className='text-2xl font-bold mb-4'>No exercises logged yet!</h2>
+      <p className='text-lg mb-4'>Get started by logging your first exercise!</p>
+      <button className='bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded'>Log Workout</button>
+    </motion.div>
+  );
+};
 
 import { useState, useEffect, useMemo } from 'react';
 import { supabase, Exercise, WorkoutSet } from '@/lib/supabase';
